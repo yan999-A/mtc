@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发动机原理与多缸性能科普 · 剪辑分镜 Index</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1e222b;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --accent: #ff5a36;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.65;
+      padding: 24px 16px 80px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1f29 0%, #13161c 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 90, 54, 0.14);
+      color: #ff856b;
+      border: 1px solid rgba(255, 90, 54, 0.3);
+    }
+
+    .badge.blue {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: all 0.18s ease;
+    }
+
+    button:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .clip-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .clip-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .clip-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clip-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .clip-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--panel-2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .script-box {
+      background: #12151b;
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      color: #f4f6fa;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .visual-box {
+      background: var(--panel-2);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .tech-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tech-pill {
+      font-size: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .copy-btn.copied {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #08130b;
+      font-weight: 600;
+    }
+
+    .compare-table-wrap {
+      margin-top: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .compare-table-wrap h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--accent-2);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 20px; }
+      .clip-title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">原创科普剪辑脚本</span>
+        <span class="badge blue">四冲程 & 曲柄连杆</span>
+        <span class="badge blue">零部件拆解</span>
+        <span class="badge">1 / 2 / 3 / 4 缸对比</span>
+      </div>
+      <h1>往复式活塞发动机原理与多缸性能 · 分镜拼接 Index</h1>
+      <p class="subtitle">
+        每段对应一个可独立剪辑的镜头单元，包含口播文案、剪辑画面建议与核心知识点。支持按模块筛选、一键复制台词。
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="filter-group" id="filterGroup">
+        <button class="active" data-cat="all">全部片段</button>
+        <button data-cat="piston">活塞与四冲程</button>
+        <button data-cat="parts">核心零部件</button>
+        <button data-cat="cylinders">单/双/三/四缸对比</button>
+      </div>
+      <div class="stats" id="statsText">共 11 个剪辑片段</div>
+    </div>
+
+    <main class="grid" id="clipGrid"></main>
+
+    <section class="compare-table-wrap">
+      <h2>剪辑字幕速查表：单缸 / 双缸 / 三缸 / 四缸核心特性</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>缸数布局</th>
+            <th>点火/做功节奏</th>
+            <th>运转平顺性与震动</th>
+            <th>低扭与高转倾向</th>
+            <th>典型应用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>单缸</strong></td>
+            <td>曲轴每转 2 圈做功 1 次，做功间隔长</td>
+            <td>往复惯性力不平衡明显，震动感强</td>
+            <td>结构紧凑、低扭响应直接，高转震动与受限较大</td>
+            <td>中小排量踏板、越野/ADV、入门街车</td>
+          </tr>
+          <tr>
+            <td><strong>并列双缸 / V缸</strong></td>
+            <td>视曲轴相位（如 270°/180°/360°）而定，节奏更连贯</td>
+            <td>比单缸平顺很多，270° 曲轴模拟 V 缸脉动感</td>
+            <td>兼顾低扭与中高转延展，结构与成本较均衡</td>
+            <td>主流中量级街车、仿赛、巡航与拉力车</td>
+          </tr>
+          <tr>
+            <td><strong>直列三缸</strong></td>
+            <td>每 720° 完成 3 次做功，点火间隔 240°</td>
+            <td>点火间隔均匀，声浪辨识度高，震动抑制较好</td>
+            <td>低扭接近双缸，中高转输出接近四缸，兼顾性突出</td>
+            <td>运动街车、三缸仿赛与多功能车型</td>
+          </tr>
+          <tr>
+            <td><strong>直列四缸</strong></td>
+            <td>每 720° 完成 4 次做功，点火间隔 180°</td>
+            <td>点火重叠度高，运转细腻顺滑，声浪高频绵密</td>
+            <td>单缸排量通常较小，更偏重高转速马力爆发</td>
+            <td>中高排量仿赛、性能街车、跑车</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const CLIPS = [
+      {
+        id: "CLIP-01",
+        cat: "piston",
+        duration: "约 12-15 秒",
+        title: "开场钩子：转速背后的高频做功",
+        tech: ["转速换算", "做功频率", "化学能→机械能"],
+        visual: "用活塞剖面动画或节气门/转速表特写切入，屏幕叠加“转速 ÷ 60 ÷ 2 = 单缸每秒做功次数”公式卡片。",
+        script: "你轻轻拧一下油门或踩下踏板，发动机内部其实正在上演极高频率的微型爆炸。以常见四冲程发动机为例，曲轴每转两圈才完成一次做功；如果转速达到每分钟六千转，也就是每秒一百转，单缸每秒就要做功五十次。把燃油燃烧的热能，变成车轮前进的动力，全靠里面的机械联动。"
+      },
+      {
+        id: "CLIP-02",
+        cat: "piston",
+        duration: "约 18-22 秒",
+        title: "活塞运动与四冲程循环",
+        tech: ["上止点/下止点", "进气-压缩-做功-排气", "往复→旋转"],
+        visual: "四冲程动画面板拆解：进气门开活塞下行、双门闭活塞上行、火花塞点火推动活塞下行、排气门开活塞上行。",
+        script: "活塞在气缸套里做的是往复直线运动，从最顶端叫上止点，最底端叫下止点。四冲程循环分为四步：第一步进气冲程，进气门打开，活塞下行吸入混合气；第二步压缩冲程，气门关闭，活塞上行把混合气压紧，提升热效率；第三步做功冲程，火花塞点燃混合气，高温高压燃气猛推活塞下行，这是唯一对外输出动力的阶段；第四步排气冲程，排气门打开，活塞上行把废气推出。"
+      },
+      {
+        id: "CLIP-03",
+        cat: "piston",
+        duration: "约 14-18 秒",
+        title: "曲柄连杆机构：直线变圆周的秘诀",
+        tech: ["活塞销", "连杆", "曲轴偏心拐"],
+        visual: "高亮标出活塞销、连杆小头/大头、曲轴曲拐与配重块，展示连杆摆动角度变化。",
+        script: "活塞只能上下走，车轮需要圆周转，中间靠的是曲柄连杆机构。活塞销穿过活塞裙座连接连杆小头，连杆大头套在曲轴的连杆轴颈上。当燃气推着活塞往下走时，连杆产生侧向推力并带动偏心的曲拐旋转，于是上下直线运动就被巧妙转换成了曲轴的旋转力矩。"
+      },
+      {
+        id: "CLIP-04",
+        cat: "parts",
+        duration: "约 16-20 秒",
+        title: "燃烧室与配气机构：进得去、压得住、排得净",
+        tech: ["缸盖", "气门与弹簧", "凸轮轴", "正时链条/皮带"],
+        visual: "镜头聚焦气缸盖上方：凸轮旋转压下气门、气门弹簧回位、正时齿轮/链条同步标记。",
+        script: "气缸盖盖在气缸顶部，和活塞顶、缸壁共同围成燃烧室。进气门和排气门负责吞吐气流，气门弹簧保证关闭严密、防止高速气门浮动。顶置凸轮轴像精准的开关指挥官，由正时系统带着和曲轴保持严格转速比例，确保该开的时候开、该关的时候死死关住。"
+      },
+      {
+        id: "CLIP-05",
+        cat: "parts",
+        duration: "约 16-20 秒",
+        title: "活塞环、缸体与曲轴箱：密封与承重骨架",
+        tech: ["气环", "油环", "缸体水套/散热片", "曲轴与飞轮"],
+        visual: "放大活塞环槽展示第一道气环、第二道气环和刮油环；随后切至曲轴飞轮惯性转动画面。",
+        script: "活塞外圈套着几道活塞环：上面的气环负责密封高压燃气、把热量传向缸壁，下面的刮油环负责刮除多余机油、控制机油消耗。缸体是整个发动机的骨架，内部有冷却水道或外部有散热片；曲轴另一端连着飞轮，利用转动惯性帮发动机平稳度过进气、压缩和排气三个非做功冲程。"
+      },
+      {
+        id: "CLIP-06",
+        cat: "parts",
+        duration: "约 15-18 秒",
+        title: "点火、供油与润滑冷却：看不见的保障系统",
+        tech: ["火花塞", "喷油/化油", "机油泵与油道", "冷却循环"],
+        visual: "分屏展示火花塞跳火瞬间、喷油雾化、机油润滑油膜以及水泵/散热器循环示意。",
+        script: "光有铁疙瘩还转不起来，还得靠几套辅助系统托底：火花塞在合适时机提供电火花点燃混合气；供油与进气系统决定空燃比；润滑系统把机油泵送到轴瓦、凸轮和缸壁形成油膜，减少摩擦与磨损；冷却系统则及时带走多余热量，防止零件过热变形甚至拉缸。"
+      },
+      {
+        id: "CLIP-07",
+        cat: "cylinders",
+        duration: "约 15-18 秒",
+        title: "单缸发动机：简单直接，但震动藏不住",
+        tech: ["单气缸", "结构紧凑", "低扭直接", "往复惯性力"],
+        visual: "单缸机结构特写，配合震动波形图，突出结构精简与单次做功间隔。",
+        script: "先看单缸发动机，只有一个气缸一套运动件。它的好处是结构简单、重量轻、维修成本低，而且在中小排量下低转速扭矩来得比较直接。但短板也很明显：每两圈才做功一次，动力输出有明显的间歇感，往复惯性力不容易完全抵消，高转时震动和噪音更容易被察觉。"
+      },
+      {
+        id: "CLIP-08",
+        cat: "cylinders",
+        duration: "约 16-20 秒",
+        title: "双缸发动机：平衡感与性格的万金油",
+        tech: ["并列双缸/V缸", "曲轴相位", "扭矩与平顺折中"],
+        visual: "对比双缸活塞运动相位，展示动力衔接比单缸更密、车身宽度可控的画面。",
+        script: "加上第二个气缸后，双缸发动机在体积、重量、成本和动力之间找到了很实用的平衡点。不同曲轴夹角会带来完全不同的性格：有的偏向顺滑响应，有的通过特定点火相位模拟出类似V型双缸的脉动节奏与抓地感。中低转有劲，中高转也能拉一拉，是很多主流车型的主力选择。"
+      },
+      {
+        id: "CLIP-09",
+        cat: "cylinders",
+        duration: "约 15-18 秒",
+        title: "三缸发动机：介于双缸与四缸之间的特立独行",
+        tech: ["3缸720°", "240°点火间隔", "声浪与兼顾性"],
+        visual: "三缸点火时序图（每240度一次做功），搭配声浪频谱与加速镜头。",
+        script: "三缸发动机走的是差异化路线。在四冲程七百二十度的循环里，三个缸每二百四十度就排一次做功，点火间隔均匀，声浪既有低沉底气又有高亢穿透力。实际体感上，它往往既有接近双缸的低扭响应，又能延续出接近四缸的高转活力，属于性格鲜明的折中方案。"
+      },
+      {
+        id: "CLIP-10",
+        cat: "cylinders",
+        duration: "约 16-20 秒",
+        title: "四缸发动机：高转绵密与平顺的代名词",
+        tech: ["4缸720°", "180°点火间隔", "高转速潜力", "部件数量翻倍"],
+        visual: "四缸连杆曲轴联动高速运转画面，对比高转转速表攀升与声浪变化。",
+        script: "到了四缸发动机，每七百二十度完成四次做功，点火间隔缩短到一百八十度，做功衔接更绵密，运转平顺度通常更高。在相同总排量下，四缸的单缸容积更小、运动件更轻，更容易拉高转速去榨取高转马力，但代价是零件更多、结构更复杂，低扭往往不如同排量少缸机那么冲。"
+      },
+      {
+        id: "CLIP-11",
+        cat: "cylinders",
+        duration: "约 12-15 秒",
+        title: "结尾总结：没有绝对最好，只有适配场景",
+        tech: ["需求匹配", "排量与缸数权衡", "互动引导"],
+        visual: "四款缸数布局同框总结卡，结尾留出互动提问字幕。",
+        script: "所以缸数从来不是简单的数字越大越强：单缸胜在轻巧与直接，双缸贵在均衡与实用，三缸讲究个性与兼顾，四缸擅长高转平顺与声浪。选车或看懂机械时，关键看你的骑行或用车场景更需要低扭、平顺还是高转爆发。你现在开或骑的车是几缸？评论区聊聊。"
+      }
+    ];
+
+    const clipGrid = document.getElementById("clipGrid");
+    const filterGroup = document.getElementById("filterGroup");
+    const statsText = document.getElementById("statsText");
+
+    function renderClips(category = "all") {
+      const filtered = category === "all"
+        ? CLIPS
+        : CLIPS.filter(item => item.cat === category);
+
+      statsText.textContent = `显示 ${filtered.length} / ${CLIPS.length} 个剪辑片段`;
+
+      clipGrid.innerHTML = filtered.map(clip => `
+        <article class="clip-card">
+          <div class="clip-head">
+            <div>
+              <span class="clip-num">${clip.id}</span>
+              <span class="clip-title">${clip.title}</span>
+            </div>
+            <div class="meta-tags">
+              <span class="tag">${clip.duration}</span>
+            </div>
+          </div>
+
+          <div class="tech-points">
+            ${clip.tech.map(t => `<span class="tech-pill"># ${t}</span>`).join("")}
+          </div>
+
+          <div class="section-label">剪辑画面与字幕建议</div>
+          <div class="visual-box">${clip.visual}</div>
+
+          <div class="section-label">原创科普口播文案</div>
+          <div class="script-box">${clip.script}</div>
+
+          <div class="card-actions">
+            <button class="copy-btn" data-text="${encodeURIComponent(clip.script)}">复制本段文案</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = decodeURIComponent(btn.dataset.text);
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.classList.remove("copied");
+            }, 1400);
+          } catch {
+            alert("当前环境不支持自动复制，请手动选择文案复制。");
+          }
+        });
+      });
+    }
+
+    filterGroup.addEventListener("click", e => {
+      if (e.target.tagName !== "BUTTON") return;
+      filterGroup.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderClips(e.target.dataset.cat);
+    });
+
+    renderClips("all");
+  </script>
+</body>
+</html>
